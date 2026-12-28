@@ -1,61 +1,46 @@
 import { StatusBar } from "expo-status-bar";
 import { use, useState } from "react";
 import { TextInput, Button } from "react-native";
-import { StyleSheet, Text, View, Pressable } from "react-native";
-//import Item from "./src/components/Item";
+import { StyleSheet, Text, View } from "react-native";
+import { obce } from "./data/obce";
 
 export default function App() {
-  const [item, setItem] = useState("");
-  const [tasks, setTasks] = useState([]);
-
-  function handleAddItem() {
-    //console.log("item", item);
-    setTasks([...tasks, { text: item, done: false }]);
-  }
+  const [text, setText] = useState("");
+  const zobrazeneObce = obce.filter(({ nazov }) => nazov.includes(text));
 
   function handleInputText(text) {
-    setItem(text);
+    setText(text);
   }
 
-  function onPressFunction(index) {
-    const copy = [...tasks];
-    copy[index] = { text: copy[index].text, done: !copy[index].done };
-    setTasks(copy);
+  function onXPress() {
+    setText("");
   }
-
-  function deleteTask(index) {
-    //console.log(tasks);
-    const copy = [...tasks];
-    copy.splice(index, 1);
-
-    //console.log("tasks: ", tasks);
-    setTasks(copy);
-  }
-
-  //console.log(task[0]);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.inputContainer}>
-        <TextInput
-          onChangeText={handleInputText}
-          placeholder="Novy"
-          style={styles.input}
-        />
-        <Button onPress={handleAddItem} title="add" color="#841584" />
+    <View style={styles.mainContainer}>
+      <View style={styles.container}>
+        <Text>Obce Prešovského kraja</Text>
+        <View style={styles.inputContainer}>
+          <TextInput
+            onChangeText={handleInputText}
+            placeholder="Hľadaj obec…"
+            style={styles.input}
+          />
+          {text != "" ? (
+            <Button onPress={onXPress} title="✕" color="#841584" />
+          ) : null}
+        </View>
+        <View>
+          <Text>Nájdené: {zobrazeneObce.length} z 30</Text>
+        </View>
       </View>
 
-      <View style={styles.udalosti}>
-        {tasks.map((task, index) => (
-          <Pressable
-            key={index}
-            onPress={() => onPressFunction(index)}
-            onLongPress={() => deleteTask(index)}
-          >
-            <Text style={task.done ? styles.taskGreen : styles.task}>
-              {task.text}
-            </Text>
-          </Pressable>
+      <View style={styles.obceContainer}>
+        {zobrazeneObce.map((obec) => (
+          <View style={styles.obce}>
+            <Text>{obec.nazov}</Text>
+            <Text>{obec.okres}</Text>
+          </View>
         ))}
       </View>
     </View>
@@ -63,8 +48,12 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
+  mainContainer: {
+    flex: 1,
+  },
   container: {
     flex: 1,
+    justifyContent: "center",
   },
   inputContainer: {
     flex: 1,
@@ -75,25 +64,17 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    padding: 10,
     width: "80%",
   },
-  udalosti: {
-    flex: 2,
+  obce: {
+    flex: 1,
+    flexDirection: "column",
+    borderWidth: 1,
+  },
+  obceContainer: {
+    flex: 3,
     borderWidth: 2,
     borderColor: "#ff9900",
     color: "#0d0d0d",
-  },
-
-  task: {
-    backgroundColor: "#ff3300",
-    padding: 8,
-    margin: 5,
-  },
-
-  taskGreen: {
-    backgroundColor: "#00ff00",
-    padding: 8,
-    margin: 5,
   },
 });
