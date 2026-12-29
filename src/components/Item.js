@@ -1,11 +1,15 @@
-import { Text, StyleSheet } from "react-native";
+import { Text, StyleSheet, View } from "react-native";
 
-export default function Item({ title }) {
-  return <Text style={styles.taskItem}>{title}</Text>;
-}
+export const Item = ({ nazov, okres }) => (
+  <View style={styles.obec}>
+    <Text>{nazov}</Text>
+    <Text>{okres}</Text>
+  </View>
+);
 
 const styles = StyleSheet.create({
-  taskItem: {
-    borderColor: "#ff9900",
+  obec: {
+    borderBottomWidth: 1,
+    padding: 5,
   },
 });

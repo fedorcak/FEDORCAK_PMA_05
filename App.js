@@ -1,12 +1,16 @@
 import { StatusBar } from "expo-status-bar";
 import { use, useState } from "react";
-import { TextInput, Button } from "react-native";
+import { TextInput, Button, FlatList } from "react-native";
 import { StyleSheet, Text, View } from "react-native";
 import { obce } from "./data/obce";
+import { Item } from "./src/components/Item";
 
 export default function App() {
   const [text, setText] = useState("");
-  const zobrazeneObce = obce.filter(({ nazov }) => nazov.includes(text));
+  const zobrazeneObce = obce.filter(({ nazov }) => nazov.includes(text.trim()));
+
+  //console.log("text: ", text.trim().toLowerCase());
+  console.log("zobrazeneobce: ", zobrazeneObce);
 
   function handleInputText(text) {
     setText(text);
@@ -19,29 +23,40 @@ export default function App() {
   return (
     <View style={styles.mainContainer}>
       <View style={styles.container}>
-        <Text>Obce Prešovského kraja</Text>
-        <View style={styles.inputContainer}>
-          <TextInput
-            onChangeText={handleInputText}
-            placeholder="Hľadaj obec…"
-            style={styles.input}
-          />
-          {text != "" ? (
-            <Button onPress={onXPress} title="✕" color="#841584" />
-          ) : null}
-        </View>
         <View>
-          <Text>Nájdené: {zobrazeneObce.length} z 30</Text>
+          <Text style={styles.nadpis}>Obce Prešovského kraja</Text>
+          <View style={styles.inputContainer}>
+            <TextInput
+              onChangeText={handleInputText}
+              placeholder="Hľadaj obec…"
+              style={styles.input}
+              value={text}
+            />
+            {text != "" ? (
+              <Button onPress={onXPress} title="✕" color="#841584" />
+            ) : null}
+          </View>
         </View>
       </View>
 
+      <View>
+        <Text style={styles.najdene}>
+          Nájdené: {zobrazeneObce.length} z {obce.length}
+        </Text>
+      </View>
+
       <View style={styles.obceContainer}>
-        {zobrazeneObce.map((obec) => (
-          <View style={styles.obce}>
-            <Text>{obec.nazov}</Text>
-            <Text>{obec.okres}</Text>
-          </View>
-        ))}
+        {zobrazeneObce.length == 0 ? (
+          <Text style={styles.nothingFound}>Nič sme nenašli pre „{text}“.</Text>
+        ) : (
+          <FlatList
+            data={zobrazeneObce}
+            renderItem={({ item }) => (
+              <Item nazov={item.nazov} okres={item.okres} />
+            )}
+            keyExtractor={(item) => item.id}
+          />
+        )}
       </View>
     </View>
   );
@@ -50,6 +65,7 @@ export default function App() {
 const styles = StyleSheet.create({
   mainContainer: {
     flex: 1,
+    padding: 15,
   },
   container: {
     flex: 1,
@@ -62,19 +78,20 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     paddingHorizontal: 20,
   },
-  input: {
-    borderWidth: 1,
-    width: "80%",
+  nadpis: {
+    textAlign: "center",
   },
-  obce: {
-    flex: 1,
-    flexDirection: "column",
-    borderWidth: 1,
+  najdene: {
+    paddingVertical: 5,
   },
   obceContainer: {
-    flex: 3,
-    borderWidth: 2,
-    borderColor: "#ff9900",
+    flex: 2,
+    borderWidth: 5,
     color: "#0d0d0d",
+    borderStyle: "solid",
+    padding: 5,
+  },
+  nothingFound: {
+    textAlign: "center",
   },
 });
