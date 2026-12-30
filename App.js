@@ -9,7 +9,6 @@ export default function App() {
   const [text, setText] = useState("");
   const zobrazeneObce = obce.filter(({ nazov }) => nazov.includes(text.trim()));
 
-  //console.log("text: ", text.trim().toLowerCase());
   console.log("zobrazeneobce: ", zobrazeneObce);
 
   function handleInputText(text) {
@@ -68,28 +67,32 @@ const styles = StyleSheet.create({
     padding: 15,
   },
   container: {
-    flex: 1,
     justifyContent: "center",
+    marginBottom: 10,
   },
   inputContainer: {
-    flex: 1,
     justifyContent: "space-between",
     alignItems: "center",
     flexDirection: "row",
     paddingHorizontal: 20,
+    marginVertical: 10,
   },
   nadpis: {
+    marginTop: 20,
     textAlign: "center",
   },
   najdene: {
     paddingVertical: 5,
   },
+  input: {
+    borderWidth: 1,
+    width: "80%",
+  },
   obceContainer: {
-    flex: 2,
+    flex: 1,
     borderWidth: 5,
-    color: "#0d0d0d",
-    borderStyle: "solid",
     padding: 5,
+    marginBottom: 30,
   },
   nothingFound: {
     textAlign: "center",
